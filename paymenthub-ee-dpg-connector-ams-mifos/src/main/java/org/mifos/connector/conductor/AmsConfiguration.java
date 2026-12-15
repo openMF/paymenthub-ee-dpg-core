@@ -1,0 +1,25 @@
+/*
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+package org.mifos.connector.conductor;
+
+import org.apache.camel.support.jsse.SSLContextParameters;
+import org.mifos.connector.ams.camel.cxfrs.SSLConfig;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.ImportResource;
+import org.springframework.context.annotation.Profile;
+
+@Profile({ "fin12" })
+@Configuration
+// @ConditionalOnExpression("${ams.local.enabled}")
+@ImportResource("classpath:endpoints.xml")
+public class AmsConfiguration {
+
+    @Bean
+    public SSLContextParameters sslContextParameters(SSLConfig sslConfig) {
+        return sslConfig.provideSSLContextParameters();
+    }
+}

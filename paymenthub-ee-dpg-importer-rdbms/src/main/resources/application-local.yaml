@@ -1,0 +1,50 @@
+datasource:
+  core:
+    host: "${DATASOURCE_CORE_HOST:localhost}"
+    port: ${DATASOURCE_CORE_PORT:3307}
+    schema: "${DATASOURCE_CORE_SCHEMA:tenants}"
+    username: "${DATASOURCE_CORE_USERNAME:mifos}"
+    password: "${DATASOURCE_CORE_PASSWORD:password}"
+  common:
+    protocol: "jdbc"
+    subprotocol: mysql
+    driverclass_name: com.mysql.cj.jdbc.Driver
+
+transfer:
+  flows:
+    - name: minimal_mock_fund_transfer
+      direction: OUTGOING
+      type: TRANSFER
+      transformers:
+        - field: amount
+          variableName: channelRequest
+          jsonPath: $.amount.amount
+        - field: currency
+          variableName: channelRequest
+          jsonPath: $.amount.currency
+        - field: payeePartyIdType
+          variableName: channelRequest
+          jsonPath: $.payee.partyIdInfo.partyIdType
+        - field: payeePartyId
+          variableName: channelRequest
+          jsonPath: $.payee.partyIdInfo.partyIdentifier
+        - field: payerPartyIdType
+          variableName: channelRequest
+          jsonPath: $.payer.partyIdInfo.partyIdType
+        - field: payerPartyId
+          variableName: channelRequest
+          jsonPath: $.payee.partyIdInfo.partyIdentifier
+        - field: transactionId
+          variableName: transactionId
+        - field: currency
+          variableName: currency
+        - field: batchId
+          variableName: batchId
+        - field: tenantId
+          variableName: tenantId
+        - field: errorInformation
+          variableName: errorInformation
+        - field: clientCorrelationId
+          variableName: clientCorrelationId
+        - field: subBatchId
+          variableName: subBatchId

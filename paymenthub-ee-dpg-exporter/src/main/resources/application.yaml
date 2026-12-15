@@ -1,0 +1,26 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: paymenthub-ee-dpg-exporter
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+exporter:
+  kafka:
+    topic: ${EXPORTER_KAFKA_TOPIC:conductor}
+    partitions: ${EXPORTER_KAFKA_TOPIC_PARTITIONS:1}
+    replication-factor: ${EXPORTER_KAFKA_TOPIC_REPLICATION_FACTOR:1}
+
+conductor:
+  workflow-status-listener:
+    type: ${CONDUCTOR_WORKFLOW_STATUS_LISTENER_TYPE:custom}
+  task-status-listener:
+    type: ${CONDUCTOR_TASK_STATUS_LISTENER_TYPE:custom}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ${MANAGEMENT_ENDPOINTS_INCLUDE:health,info}

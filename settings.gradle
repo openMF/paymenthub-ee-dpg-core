@@ -1,0 +1,5 @@
+rootProject.name = 'paymenthub-ee-dpg-core'
+include ':paymenthub-ee-dpg-exporter'
+include ':paymenthub-ee-dpg-importer-rdbms'
+include ':paymenthub-ee-dpg-connector-channel'
+include ':paymenthub-ee-dpg-connector-ams-mifos'

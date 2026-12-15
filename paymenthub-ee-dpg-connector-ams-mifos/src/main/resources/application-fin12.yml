@@ -1,0 +1,42 @@
+camel:
+  server-port: ${CAMEL_SERVER_PORT:5000}
+  springboot:
+    main-run-controller: true
+  dataformat:
+    json-jackson:
+      auto-discover-object-mapper: true
+
+dfspids: "${DFSPIDS:lion}"
+
+test: testing
+
+ams:
+  local:
+    enabled: ${AMS_ENABLED:true}
+    version: ${AMS_VERSION:1.2}
+    # classpath:..., file:... or a plain filesystem path; blank = JVM default trust store only
+    keystore-path: "${AMS_KEYSTORE_PATH:classpath:keystore.jks}"
+    keystore-password: "${AMS_KEYSTORE_PASSWORD:openmf}"
+    interop:
+      host: "${AMS_INTEROP_HOST:${AMS_HOST:https://localhost:8443}}"
+      base-url: "${AMS_BASE_URL:/fineract-provider/api/v1}"
+      parties-path: ${ams.local.interop.base-url}/interoperation/parties/{idType}/{idValue}
+      transfers-path: ${ams.local.interop.base-url}/interoperation/transfers
+      accounts-path: ${ams.local.interop.base-url}/interoperation/accounts/{externalAccountId}
+    account:
+      host: "${AMS_ACCOUNT_HOST:${AMS_HOST:https://localhost:8443}}"
+      base-url: "${AMS_BASE_URL:/fineract-provider/api/v1}"
+      savingsaccounts-path: ${ams.local.account.base-url}/savingsaccounts
+    auth:
+      host: "${AMS_AUTH_HOST:${AMS_HOST:https://localhost:8443}}"
+
+mock-service:
+  local:
+    interop:
+      host: "${MOCK_SERVICE_HOST:http://localhost:7070}"
+      base-url: /fineract
+      parties-path: ${mock-service.local.interop.base-url}/savingsaccount
+      transfers-path: ${mock-service.local.interop.base-url}/savingsaccount/transfers
+      accounts-path: ${mock-service.local.interop.base-url}/savingsaccount
+# Savings : S , Loan : L
+accountPrefixes: "${ACCOUNT_PREFIXES:S,L}"
