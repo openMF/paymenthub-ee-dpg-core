@@ -1,0 +1,35 @@
+conductor:
+  server:
+    # Conductor client root URI; must end with /api/
+    host: "${CONDUCTOR_SERVER_HOST:http://localhost:8081/api/}"
+
+camel:
+  server-port: ${CAMEL_SERVER_PORT:5000}
+  springboot:
+    main-run-controller: true
+  dataformat:
+    json-jackson:
+      auto-discover-object-mapper: true
+
+dfspids: "${DFSPIDS:lion}"
+
+ams:
+  local:
+    server-cert-check: ${AMS_SERVER_CERT_CHECK:false}
+    enabled: ${AMS_ENABLED:true}
+
+interop-party-registration:
+  enabled: ${INTEROP_PARTY_REGISTRATION_ENABLED:false}
+
+spring:
+  profiles:
+    # override with SPRING_PROFILES_ACTIVE
+    active: "bb,fin12"
+  jackson:
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: false
+
+server:
+  servlet:
+    contextPath: ${SERVER_CONTEXT_PATH:/fineract}
+  port: ${SERVER_PORT:7070}

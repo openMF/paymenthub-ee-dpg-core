@@ -1,0 +1,46 @@
+[
+  {
+    "name": "initiate_input_params",
+    "description": "Prepares the transfer input parameters",
+    "ownerEmail": "aleks@mifos.org",
+    "retryCount": 3,
+    "retryLogic": "FIXED",
+    "retryDelaySeconds": 10,
+    "timeoutSeconds": 300,
+    "responseTimeoutSeconds": 60,
+    "timeoutPolicy": "TIME_OUT_WF"
+  },
+  {
+    "name": "block_funds",
+    "description": "Blocks the funds on the payer account (AMS connector)",
+    "ownerEmail": "aleks@mifos.org",
+    "retryCount": 3,
+    "retryLogic": "FIXED",
+    "retryDelaySeconds": 10,
+    "timeoutSeconds": 300,
+    "responseTimeoutSeconds": 60,
+    "timeoutPolicy": "TIME_OUT_WF"
+  },
+  {
+    "name": "release_block",
+    "description": "Releases previously blocked funds (AMS connector)",
+    "ownerEmail": "aleks@mifos.org",
+    "retryCount": 3,
+    "retryLogic": "FIXED",
+    "retryDelaySeconds": 10,
+    "timeoutSeconds": 300,
+    "responseTimeoutSeconds": 60,
+    "timeoutPolicy": "TIME_OUT_WF"
+  },
+  {
+    "name": "book_funds",
+    "description": "Books the blocked funds (AMS connector)",
+    "ownerEmail": "aleks@mifos.org",
+    "retryCount": 3,
+    "retryLogic": "FIXED",
+    "retryDelaySeconds": 10,
+    "timeoutSeconds": 300,
+    "responseTimeoutSeconds": 60,
+    "timeoutPolicy": "TIME_OUT_WF"
+  }
+]

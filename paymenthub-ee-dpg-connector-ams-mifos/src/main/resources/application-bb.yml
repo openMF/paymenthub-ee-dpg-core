@@ -1,0 +1,20 @@
+# All AMS (Fineract) endpoints default to AMS_HOST; each can be overridden individually.
+ams:
+  local:
+    interop:
+      host: "${AMS_INTEROP_HOST:${AMS_HOST:https://localhost:8443}}"
+    customer:
+      host: "${AMS_CUSTOMER_HOST:${AMS_HOST:https://localhost:8443}}"
+    account:
+      host: "${AMS_ACCOUNT_HOST:${AMS_HOST:https://localhost:8443}}"
+    auth:
+      host: "${AMS_AUTH_HOST:${AMS_HOST:https://localhost:8443}}"
+    tenants:
+      - name: "${AMS_TENANT_LION_NAME:lion}"
+        user: "${AMS_TENANT_LION_USER:mifos}"
+        password: "${AMS_TENANT_LION_PASSWORD:password}"
+        authtype: "${AMS_TENANT_LION_AUTHTYPE:basic}"
+        fspId: "${AMS_TENANT_LION_FSPID:in02tn04}"
+
+# Savings : S , Loan : L
+accountPrefixes: "${ACCOUNT_PREFIXES:S,L}"
